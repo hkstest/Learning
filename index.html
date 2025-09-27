@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JioLearning Central</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9fa; /* Lighter, cleaner background */
+            scroll-behavior: smooth;
+        }
+        .main-container {
+            display: block;
+        }
+        .academy-container {
+            display: none;
+        }
+        /* Simple transition for content switching */
+        .fade-in {
+            animation: fadeIn 0.6s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .header-glass {
+            background-color: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(230, 230, 230, 0.7);
+        }
+    </style>
+</head>
+<body class="text-gray-800 antialiased">
+
+    <!-- Header -->
+    <header class="header-glass sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold text-blue-800 flex items-center">
+                <i class="fas fa-graduation-cap mr-3"></i>
+                <span>JioLearning Central</span>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container mx-auto p-6 lg:p-8">
+        
+        <!-- Home Page Content -->
+        <div id="home-page" class="main-container fade-in">
+            <!-- Search Section -->
+            <section class="mb-16 text-center pt-8">
+                <h1 class="text-4xl md:text-6xl font-extrabold mb-4 tracking-tight">The Hub for Training Excellence.</h1>
+                <p class="text-gray-600 text-lg mb-8 max-w-2xl mx-auto">Your single source for all training materials, process documents, and learning resources.</p>
+                <div class="relative max-w-xl mx-auto">
+                    <input type="search" id="site-search" placeholder="Search for 'AirFiber installation' or 'Mobility plans'..." class="w-full p-4 pl-12 rounded-full bg-gray-100 border-2 border-transparent focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all duration-300">
+                    <i class="fas fa-search absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                </div>
+                 <div id="search-results-container" class="mt-4 text-left max-w-xl mx-auto hidden">
+                    <h3 class="font-bold text-lg mb-2">Search Results:</h3>
+                    <ul id="search-results-list" class="space-y-2">
+                        <!-- Search results will be populated here -->
+                    </ul>
+                    <p id="no-results-message" class="text-gray-500 hidden">No results found.</p>
+                </div>
+            </section>
+
+            <!-- Quick Access Tiles -->
+            <section class="mb-16">
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
+                    <!-- Academy Tiles will be populated by JS -->
+                </div>
+            </section>
+
+            <!-- Updates & Resources Section -->
+            <section class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Latest Updates -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                    <h3 class="text-xl font-bold mb-5 flex items-center"><i class="fas fa-bullhorn mr-3 text-blue-600"></i>Latest Updates</h3>
+                    <ul class="space-y-4">
+                        <li class="border-b border-gray-100 pb-4">
+                            <p class="font-semibold text-gray-800">New "JioCinema Premium" plan details uploaded.</p>
+                            <p class="text-sm text-gray-500">Sept 26, 2025 - All trainers to review by EOD.</p>
+                        </li>
+                        <li class="border-b border-gray-100 pb-4">
+                            <p class="font-semibold text-gray-800">Updated Escalation Matrix for Enterprise accounts.</p>
+                            <p class="text-sm text-gray-500">Sept 25, 2025 - Available in the Enterprise academy section.</p>
+                        </li>
+                        <li>
+                            <p class="font-semibold text-gray-800">Process change for Home Connect device returns.</p>
+                            <p class="text-sm text-gray-500">Sept 24, 2025 - See SOP in Home Connect section.</p>
+                        </li>
+                    </ul>
+                </div>
+                <!-- Pinned Resources -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                    <h3 class="text-xl font-bold mb-5 flex items-center"><i class="fas fa-thumbtack mr-3 text-green-600"></i>Pinned Resources</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-center hover:bg-gray-50 p-3 rounded-lg transition-colors duration-200">
+                            <i class="fas fa-file-powerpoint text-red-500 fa-lg mr-4"></i>
+                            <a href="#" class="font-medium text-gray-700">Standard Training Deck Template.pptx</a>
+                        </li>
+                        <li class="flex items-center hover:bg-gray-50 p-3 rounded-lg transition-colors duration-200">
+                            <i class="fas fa-file-pdf text-red-700 fa-lg mr-4"></i>
+                            <a href="#" class="font-medium text-gray-700">Trainer Feedback Form.pdf</a>
+                        </li>
+                        <li class="flex items-center hover:bg-gray-50 p-3 rounded-lg transition-colors duration-200">
+                            <i class="fas fa-file-word text-blue-500 fa-lg mr-4"></i>
+                            <a href="#" class="font-medium text-gray-700">Customer Journey Map - Mobility.docx</a>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+        </div>
+
+        <!-- Academy Pages Content -->
+        <div id="academy-pages-wrapper" class="fade-in">
+            <!-- Academy content will be populated here by JS -->
+        </div>
+
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const homePage = document.getElementById('home-page');
+            const academyPagesWrapper = document.getElementById('academy-pages-wrapper');
+            const siteSearch = document.getElementById('site-search');
+            const searchResultsContainer = document.getElementById('search-results-container');
+            const searchResultsList = document.getElementById('search-results-list');
+            const noResultsMessage = document.getElementById('no-results-message');
+
+            // --- DATA STRUCTURE ---
+            const academies = [
+                { id: 'mobility', name: 'Mobility', icon: 'fas fa-mobile-alt', color: 'text-sky-500' },
+                { id: 'home-sales', name: 'Home Sales', icon: 'fas fa-house-user', color: 'text-emerald-500' },
+                { id: 'home-connect', name: 'Home Connect', icon: 'fas fa-wifi', color: 'text-amber-500' },
+                { id: 'enterprise', name: 'Enterprise', icon: 'fas fa-building', color: 'text-indigo-500' },
+                { id: 'network', name: 'Network', icon: 'fas fa-network-wired', color: 'text-rose-500' }
+            ];
+
+            const content = {
+                mobility: {
+                    'Product Knowledge': [
+                        { name: 'Prepaid Plans Q3 2025.pdf', type: 'pdf', keywords: 'prepaid plans mobility' },
+                        { name: 'Postpaid Family Plans.pptx', type: 'ppt', keywords: 'postpaid family plans mobility' },
+                        { name: 'Legacy "Dhan Dhana Dhan" Offer Details.pdf', type: 'pdf', keywords: 'legacy dhan dhana dhan mobility archive' },
+                        { name: 'Competitor Plan Comparison.xlsx', type: 'excel', keywords: 'competitor comparison mobility' }
+                    ],
+                    'Processes': [
+                        { name: 'New SIM Activation SOP.docx', type: 'doc', keywords: 'sim activation sop process mobility' },
+                        { name: 'Troubleshooting - No Network.pdf', type: 'pdf', keywords: 'troubleshooting network process mobility' }
+                    ],
+                    'Platforms & Tools': [
+                        { name: 'JHD Ticket Raising Guide.mp4', type: 'video', keywords: 'jhd guide platforms mobility' }
+                    ],
+                    'Learning Resources': [
+                        { name: 'Core Product Training Deck.pptx', type: 'ppt', keywords: 'training deck resources mobility' }
+                    ],
+                    'Best Practices & Case Studies': [
+                         { name: 'Case Study - Mumbai Circle Upsell Success.pdf', type: 'pdf', keywords: 'case study mumbai success mobility' }
+                    ],
+                    'Archives': [
+                        { name: '2022 Tariff Plans.zip', type: 'archive', keywords: 'archive tariff plans mobility' }
+                    ]
+                },
+                'home-sales': {
+                    'Product Knowledge': [
+                        { name: 'AirFiber Product Specs.pdf', type: 'pdf', keywords: 'airfiber product specs home sales' },
+                        { name: 'FAQs - JioFiber vs AirFiber.docx', type: 'doc', keywords: 'faq jiofiber airfiber home sales' }
+                    ],
+                    'Processes': [
+                        { name: 'AirFiber Installation Process.pdf', type: 'pdf', keywords: 'airfiber installation process home sales' },
+                         { name: 'Customer Journey Map - Fiber.png', type: 'image', keywords: 'customer journey map fiber process home sales' }
+                    ]
+                },
+                'home-connect': {
+                    'Product Knowledge': [
+                        { name: 'Jio Set-top Box Features.pptx', type: 'ppt', keywords: 'set-top box features home connect' }
+                    ],
+                     'Processes': [
+                        { name: 'Device Return SOP.pdf', type: 'pdf', keywords: 'device return sop home connect process' }
+                    ]
+                },
+                enterprise: {
+                    'Product Knowledge': [
+                        { name: 'Enterprise Cloud Solutions.pdf', type: 'pdf', keywords: 'cloud solutions enterprise product' }
+                    ],
+                     'Processes': [
+                        { name: 'Escalation Matrix - Enterprise Accounts.xlsx', type: 'excel', keywords: 'escalation matrix enterprise process' }
+                    ]
+                },
+                network: {
+                    'Product Knowledge': [
+                        { name: '5G Spectrum Bands Overview.pdf', type: 'pdf', keywords: '5g spectrum network product' }
+                    ],
+                    'Platforms & Tools': [
+                        { name: 'Network Analytics Dashboard Guide.pdf', type: 'pdf', keywords: 'analytics dashboard guide network platforms' }
+                    ]
+                }
+            };
+
+            // --- DYNAMIC PAGE BUILDERS ---
+
+            // Populate Home Page Tiles
+            const quickAccessContainer = document.querySelector('#home-page .grid');
+            academies.forEach(academy => {
+                const tile = document.createElement('div');
+                tile.className = `p-6 bg-white rounded-2xl shadow-sm border border-gray-100 hover:shadow-lg hover:-translate-y-1 transform transition-all duration-300 cursor-pointer flex flex-col items-center justify-center`;
+                tile.innerHTML = `
+                    <i class="${academy.icon} ${academy.color} fa-3x mb-4"></i>
+                    <h3 class="font-bold text-lg text-center text-gray-800">${academy.name}</h3>
+                `;
+                tile.addEventListener('click', () => showAcademyPage(academy.id));
+                quickAccessContainer.appendChild(tile);
+            });
+
+            // Populate Academy Pages
+            academies.forEach(academy => {
+                const academyData = content[academy.id] || {};
+                const pageContainer = document.createElement('div');
+                pageContainer.id = `${academy.id}-page`;
+                pageContainer.className = 'academy-container';
+                
+                let contentHTML = `
+                    <div class="flex items-center mb-8">
+                        <button class="back-to-home bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-2 px-4 rounded-lg flex items-center transition-colors duration-200">
+                            <i class="fas fa-arrow-left mr-2"></i> Back to Home
+                        </button>
+                    </div>
+                    <div class="flex items-center mb-10 text-4xl font-extrabold tracking-tight">
+                       <div class="w-16 h-16 bg-gray-100 rounded-xl flex items-center justify-center mr-5">
+                           <i class="${academy.icon} ${academy.color} fa-2x"></i>
+                       </div>
+                       <h1>${academy.name} Academy</h1>
+                    </div>
+                `;
+
+                for (const category in academyData) {
+                    contentHTML += `
+                        <section class="mb-8 bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                            <div class="flex justify-between items-center mb-4">
+                                <h2 class="text-xl font-bold">${category}</h2>
+                            </div>
+                            <ul class="space-y-2">
+                    `;
+                    academyData[category].forEach(item => {
+                        const icon = getFileIcon(item.type);
+                        contentHTML += `
+                             <li class="file-item flex items-center hover:bg-gray-50 p-3 rounded-lg transition-colors duration-200" data-keywords="${item.keywords}">
+                                <i class="${icon.class} ${icon.color} fa-lg w-8 text-center mr-3"></i>
+                                <a href="#" class="font-medium text-gray-700 flex-grow">${item.name}</a>
+                            </li>
+                        `;
+                    });
+                    contentHTML += `</ul></section>`;
+                }
+
+                pageContainer.innerHTML = contentHTML;
+                academyPagesWrapper.appendChild(pageContainer);
+            });
+
+            // --- EVENT LISTENERS ---
+
+            // Navigation
+            function showAcademyPage(id) {
+                homePage.style.display = 'none';
+                document.querySelectorAll('.academy-container').forEach(page => page.style.display = 'none');
+                
+                const targetPage = document.getElementById(`${id}-page`);
+                if (targetPage) {
+                    targetPage.style.display = 'block';
+                    academyPagesWrapper.style.display = 'block';
+                    window.scrollTo(0,0);
+                }
+            }
+
+            document.querySelectorAll('.back-to-home').forEach(button => {
+                button.addEventListener('click', () => {
+                    academyPagesWrapper.style.display = 'none';
+                    homePage.style.display = 'block';
+                    window.scrollTo(0,0);
+                });
+            });
+
+            // Search functionality
+            siteSearch.addEventListener('input', (e) => {
+                const query = e.target.value.toLowerCase().trim();
+
+                if (query.length < 3) {
+                    searchResultsContainer.style.display = 'none';
+                    return;
+                }
+                
+                searchResultsList.innerHTML = '';
+                let resultsFound = false;
+
+                const allItems = document.querySelectorAll('.file-item');
+                allItems.forEach(item => {
+                    const keywords = item.dataset.keywords.toLowerCase();
+                    if (keywords.includes(query)) {
+                        const clone = item.cloneNode(true);
+                        searchResultsList.appendChild(clone);
+                        resultsFound = true;
+                    }
+                });
+
+                searchResultsContainer.style.display = 'block';
+                noResultsMessage.style.display = resultsFound ? 'none' : 'block';
+            });
+
+
+            // --- HELPER FUNCTIONS ---
+            function getFileIcon(type) {
+                switch (type) {
+                    case 'pdf': return { class: 'fas fa-file-pdf', color: 'text-red-600' };
+                    case 'ppt': return { class: 'fas fa-file-powerpoint', color: 'text-orange-500' };
+                    case 'doc': return { class: 'fas fa-file-word', color: 'text-blue-600' };
+                    case 'excel': return { class: 'fas fa-file-excel', color: 'text-green-600' };
+                    case 'video': return { class: 'fas fa-file-video', color: 'text-purple-600' };
+                    case 'image': return { class: 'fas fa-file-image', color: 'text-teal-500' };
+                    case 'archive': return { class: 'fas fa-file-archive', color: 'text-gray-500' };
+                    default: return { class: 'fas fa-file', color: 'text-gray-500' };
+                }
+            }
+        });
+    </script>
+
+</body>
+</html>
+
